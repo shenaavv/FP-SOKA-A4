@@ -1,0 +1,6 @@
+{
+  "dataset": "DEMO-SYNTHETIC (Google trace file not found: data/google-cluster-traces.csv)",
+  "taskCount": 1000,
+  "algorithmCount": 6,
+  "generatedAt": "2026-12-02T05:47:00.314977607Z"
+}
