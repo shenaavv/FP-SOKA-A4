@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
 PORT="${PORT:-8000}"
 
 if ! command -v python3 >/dev/null 2>&1; then

@@ -87,6 +87,10 @@ hasil tersebut bukan hasil pengukuran Google trace.
 
 ### Dashboard web
 
+```bash
+https://shenaavv.github.io/FP-SOKA-A4/web/index.html
+```
+
 Setelah simulasi selesai, jalankan server lokal:
 
 ```bash
@@ -112,8 +116,12 @@ bukan pembacaan energi perangkat keras.
 
 ## Struktur algoritma
 
+Kode CloudSim dan konfigurasi Maven berada di
+`cloudsim-plus-fcfs-llfd-ga-mba-sa-ts-ga-gwo/`.
+Dataset, hasil simulasi, dashboard, dan dokumentasi tetap berada di root proyek.
+
 ```text
-src/main/java/id/ac/soka/cloudsim/algorithms/
+cloudsim-plus-fcfs-llfd-ga-mba-sa-ts-ga-gwo/src/main/java/id/ac/soka/cloudsim/algorithms/
 ├── baseline/fcfs/FCFS.java
 ├── heuristic/llfd/LLFD.java
 ├── metaheuristic/ga/GeneticAlgorithm.java

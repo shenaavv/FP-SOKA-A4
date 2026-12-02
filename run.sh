@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "$0")"
+ROOT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+PROJECT_DIR="$ROOT_DIR/cloudsim-plus-fcfs-llfd-ga-mba-sa-ts-ga-gwo"
+cd "$ROOT_DIR"
 
 if ! command -v java >/dev/null 2>&1; then
     echo "Error: Java is required (JDK 17+)." >&2
@@ -23,4 +25,4 @@ if [[ -z "$java_major" || "$java_major" -lt 17 ]]; then
     exit 1
 fi
 
-exec mvn -q compile exec:java -Dexec.args="$*"
+exec mvn -q -f "$PROJECT_DIR/pom.xml" compile exec:java -Dexec.args="$*"
