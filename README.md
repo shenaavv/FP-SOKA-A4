@@ -34,7 +34,8 @@ chmod +x run.sh
 ./run.sh
 ```
 
-Default membaca `data/google-cluster-traces.csv`. Format CSV workload yang sudah
+Default membaca `data/google-cluster-traces.csv`, yaitu subset 1.000 task yang
+disertakan dari Google ClusterData 2011 trace. Format CSV workload yang sudah
 dinormalisasi:
 
 ```csv
@@ -42,19 +43,36 @@ task_id,cpu_cores,memory_mb,length_mi
 1,1,1024,50000
 ```
 
-`memory_gb` dapat digunakan sebagai pengganti `memory_mb`. Letakkan 1.000 baris
-task valid di file tersebut atau tentukan input lain:
+`memory_gb` dapat digunakan sebagai pengganti `memory_mb`. Untuk membuat ulang
+subset dari shard resmi yang sama, jalankan:
+
+```bash
+python3 scripts/prepare-google-cluster-trace.py
+```
+
+Skrip mengambil `task_events/part-00000-of-00500.csv.gz` dari bucket publik
+`clusterdata-2011-2` dan memilih 1.000 task unik yang memiliki event selesai
+serta kebutuhan CPU dan memori valid, tersebar merata menurut waktu mulai di
+antara task valid pada shard tersebut. Trace mencatat resource request sebagai
+fraksi kapasitas mesin; untuk simulasi, CPU diskalakan terhadap VM terbesar
+(8 core), memori terhadap RAM VM terbesar (16.384 MiB), dan panjang task
+diturunkan dari durasi eksekusi tercatat × fraksi CPU × 8 core × 1.000 MIPS/core.
+Karena itu, CSV adalah workload hasil normalisasi dari trace, bukan kolom MI
+yang diukur langsung oleh Google.
+
+Dataset resmi tersedia di [Google Cluster Data](https://github.com/google/cluster-data)
+di bawah lisensi CC-BY 4.0; dataset turunan ini bersumber dari bucket
+[`clusterdata-2011-2`](https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00000-of-00500.csv.gz).
+Berikan atribusi kepada John Wilkes dan Charles Reiss serta Google Cluster Data
+saat menggunakan atau membagikan dataset tersebut.
+
+Jika mengganti dataset, letakkan 1.000 baris task valid di file tersebut atau
+tentukan input lain:
 
 ```bash
 ./run.sh --dataset /path/to/google-cluster-traces.csv --tasks 1000
 ```
 
-Dataset resmi tersedia di [Google Cluster Data](https://github.com/google/cluster-data)
-dan tidak disertakan di repository. Kolom dari trace mentah perlu dipetakan
-terlebih dahulu ke format di atas: `cpu_cores` dan
-`memory_mb` mewakili kebutuhan resource task; `length_mi` adalah panjang komputasi
-cloudlet yang dipakai simulator. Jangan menganggap parameter yang tidak ada pada
-trace mentah sebagai pengukuran langsung; dokumentasikan konversi/penskalaannya.
 Jika CSV tidak tersedia, runner memakai workload sintetis deterministik untuk
 memverifikasi implementasi. Log dan laporan menandainya sebagai `DEMO-SYNTHETIC`;
 hasil tersebut bukan hasil pengukuran Google trace.
